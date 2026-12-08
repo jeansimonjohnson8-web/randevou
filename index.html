@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Randevou</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#0b1533;--mut:#5b6483;--line:#dde2f0;--blue:#1f4fe0;--onblue:#fff;--red:#d21034;--soft:#e8edff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1126;--card:#121b38;--ink:#eef1fb;--mut:#9aa4c7;--line:#263056;--blue:#6f8dff;--onblue:#0a1126;--red:#ff6b82;--soft:#1b2750;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:460px;margin:0 auto;padding:16px 16px 60px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1{font-size:30px;line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:18px;margin:24px 0 10px;font-weight:700}
+p{margin:0}.mut{color:var(--mut)}.note{font-size:13px;color:var(--mut);margin-top:8px}
+.svc{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;color:inherit;font:inherit;text-align:left}
+.ph{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:26px;flex:none;overflow:hidden;background:var(--soft);cursor:inherit}
+.ph img{width:100%;height:100%;object-fit:cover}
+.svc b{display:block;font-weight:700}.svc small{color:var(--mut)}
+.svc .pr{margin-left:auto;font-weight:800;white-space:nowrap}.svc>span:nth-child(2){min-width:0}
+.chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:14px;color:var(--onblue)}
+.svc[aria-pressed=true] .chk{background:var(--blue);border-color:var(--blue)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.wr{flex-wrap:wrap}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:9px 14px;border-radius:12px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.chip:disabled{color:var(--mut);text-decoration:line-through;opacity:.45;cursor:not-allowed}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.times .chip{text-align:center;padding:9px 0}
+input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:8px}
+input[type=checkbox]{width:auto;margin:0 8px 0 0}input[type=time]{width:auto;margin:0;padding:6px 8px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar{margin-top:20px;padding:14px;border-radius:18px;background:var(--ink);color:var(--bg)}
+.bar .row{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}
+.go{display:block;text-align:center;text-decoration:none;font-weight:800;padding:14px;border-radius:12px;background:var(--blue);color:var(--onblue);border:0;width:100%;font-family:inherit;font-size:16px;cursor:pointer}
+.go:disabled,.go.dis{opacity:.4;pointer-events:none}
+.stats{display:flex;gap:18px;margin:6px 0 4px;flex-wrap:wrap}.stats b{font-size:28px;font-weight:800;display:block;line-height:1}.stats span{font-size:13px;color:var(--mut)}
+.apt{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.apt .t{font-weight:800;width:50px;flex:none}.apt div{flex:1;min-width:0}.apt small{color:var(--mut);display:block}
+.btn{border:1.5px solid var(--blue);background:none;color:var(--blue);font:inherit;font-weight:700;font-size:13px;padding:7px 10px;border-radius:10px;cursor:pointer}
+.btn.ok{background:var(--blue);color:var(--onblue)}.btn.red{border-color:var(--red);color:var(--red)}
+.qr{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.qr .box{width:108px;height:108px;background:#fff;border-radius:10px;padding:6px;flex:none}.qr .box svg{width:100%;height:100%}
+.pay{background:var(--card);border:2px solid var(--red);border-radius:18px;padding:16px}
+.num{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-weight:700}.num span{font-size:18px;font-weight:800}
+.ed{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.ed>div{flex:1;min-width:0}
+.sm{width:90px;margin:0;padding:8px 10px}
+.hr{display:flex;align-items:center;gap:8px;padding:6px 0}.hr label{flex:1;display:flex;align-items:center;font-weight:700}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft)}
+.ad{padding:12px 0;border-bottom:1px solid var(--line)}.ad .b{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gg figure{margin:0}.gg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}.gg figcaption{font-size:12px;color:var(--mut);margin-top:4px}.gg b{display:block;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:700;font-size:14px;z-index:30}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="mut">Ap chaje…</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+/* ====== KONFIGIRASYON (ou ka chanje yo sou GitHub) ====== */
+const SB_URL="https://wrztyatzrdwuuwqncnhh.supabase.co";
+const SB_KEY="sb_publishable_Oz_cUpDQmkX1K-FAnSOBiw_Wy_FPE0C";
+const MONCASH="[NIMEWO MONCASH]",NATCASH="[NIMEWO NATCASH]",PRICE="1 000 G";
+/* ======================================================= */
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=s=>document.querySelector(s),A=$("#app");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"biznis";
+const digits=s=>String(s||"").replace(/\D/g,"");
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const DN=["Dimanch","Lendi","Madi","Mèkredi","Jedi","Vandredi","Samdi"];
+const CAT={
+barber:{n:"Barber shop",s:[["Koupe fad",600,30],["Koupe + bab",900,45],["Bab",400,20]]},
+salon:{n:"Salon bote",s:[["Tres",1500,90],["Pèm",2500,90],["Koloras",3000,120]]},
+nail:{n:"Nail",s:[["Manikir",700,40],["Pedikir",900,50],["Nail jèl",1500,60],["Nail akrilik",2000,90]]},
+makiyaj:{n:"Makiyaj",s:[["Makiyaj jou",1500,45],["Makiyaj maryaj",3500,90]]}};
+let ACT={},CHG={},INP={};
+A.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&ACT[b.dataset.act])ACT[b.dataset.act](b,e)});
+A.addEventListener("change",e=>{const t=e.target.closest("[data-chg]");if(t&&CHG[t.dataset.chg])CHG[t.dataset.chg](t,e)});
+A.addEventListener("input",e=>{const t=e.target.closest("[data-inp]");if(t&&INP[t.dataset.inp])INP[t.dataset.inp](t,e)});
+function toast(m){let t=$("#ts");if(!t){t=document.createElement("div");t.id="ts";t.className="toast";document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2200)}
+async function up(file,uid){const bm=await createImageBitmap(file),k=Math.min(1,900/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,"image/jpeg",.8)),p=uid+"/"+crypto.randomUUID()+".jpg",r=await sb.storage.from("photos").upload(p,bl,{contentType:"image/jpeg"});if(r.error)throw r.error;return sb.storage.from("photos").getPublicUrl(p).data.publicUrl}
+
+const P=decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g,""));
+(async()=>{try{if(P==="admin")return await admin();if(P===""||P==="app"||P==="index.html")return await app();return await pub(P)}catch(e){A.innerHTML='<h1>Erè</h1><p class="mut">'+esc(e.message||e)+'</p>'}})();
+
+/* ---------- PAJ PIBLIK (kliyan) ---------- */
+async function pub(sl){
+const b=(await sb.from("public_businesses").select("*").eq("slug",sl).maybeSingle()).data;
+if(!b){A.innerHTML='<h1>Paj sa a pa disponib</h1><p class="mut">Verifye lyen an, oswa kontakte biznis la dirèkteman.</p>';return}
+document.title=b.name;
+const [s,g,h]=await Promise.all([sb.from("services").select("*").eq("business_id",b.id).order("created_at"),sb.from("gallery").select("*").eq("business_id",b.id).order("created_at"),sb.from("hours").select("*").eq("business_id",b.id)]);
+const S=s.data||[],G=g.data||[],HR=h.data||[];
+sb.from("events").insert({business_id:b.id,kind:"visit"}).then(()=>{});
+if(new URLSearchParams(location.search).get("q"))sb.from("events").insert({business_id:b.id,kind:"qr"}).then(()=>{});
+const sel=new Set();let di=0,tm=null;
+const hr=d=>HR.find(x=>x.weekday===d)||{is_open:d!==0,start_time:"09:00",end_time:"17:00"};
+const DD=[];for(let i=0;i<14&&DD.length<6;i++){const d=new Date();d.setDate(d.getDate()+i);if(hr(d.getDay()).is_open)DD.push(d)}
+const pr=p=>b.show_prices&&p!=null&&p!==""?p+" G":"";
+A.innerHTML=`<div style="display:flex;gap:14px;align-items:center;margin-bottom:6px"><div class="ph" style="width:64px;height:64px;border-radius:50%;font-size:28px">${b.avatar_url?`<img src="${esc(b.avatar_url)}" alt="">`:"✂️"}</div><h1 style="margin:0">${esc(b.name)}</h1></div>
+<p class="mut">${esc(b.bio||"")}</p>
+${G.length?`<h2>Foto nou yo</h2><div class="gg">${G.map(x=>`<figure><img src="${esc(x.photo_url)}" alt="${esc(x.caption)}"><figcaption>${esc(x.caption)}${pr(x.price)?`<b>${esc(pr(x.price))}</b>`:""}</figcaption></figure>`).join("")}</div>`:""}
+<h2>Chwazi sèvis yo</h2><div>${S.map((x,i)=>`<button class="svc" aria-pressed="false" data-act="sv" data-i="${i}"><span class="ph">${x.photo_url?`<img src="${esc(x.photo_url)}" alt="">`:"🛎️"}</span><span><b>${esc(x.name)}</b><small>${x.minutes} minit</small></span><span class="pr">${pr(x.price)}</span><span class="chk">✓</span></button>`).join("")||'<p class="mut">Pa gen sèvis ankò.</p>'}</div>
+<h2>Chwazi jou a</h2><div class="chips" id="dy">${DD.map((d,i)=>`<button class="chip" aria-pressed="${i==0}" data-act="dy" data-i="${i}">${d.toLocaleDateString("fr",{weekday:"short",day:"numeric"})}</button>`).join("")||'<p class="mut">Biznis la pa louvri okenn jou.</p>'}</div>
+<h2>Chwazi lè a</h2><div class="times" id="tm"></div>
+<div id="bk"><h2>Enfòmasyon w</h2><input id="nm" placeholder="Non ou" autocomplete="name" data-inp="u"><input id="ph" placeholder="Nimewo WhatsApp ou" inputmode="tel" autocomplete="tel" data-inp="u">
+<div class="bar"><div class="row"><span id="cn"></span><span id="tt"></span></div><button class="go" id="bb" data-act="bk" disabled>Voye demann randevou</button></div><p class="note" id="bm">Ou pa bezwen kont. Biznis la ap konfime ou.</p></div>
+<h2>Gen yon kesyon?</h2><input id="qn" placeholder="Non ou"><input id="qt" placeholder="Ekri kesyon ou la"><input id="qp" placeholder="WhatsApp ou (opsyonèl)" inputmode="tel"><button class="go" data-act="qs">Voye kesyon an</button><p class="note" id="qm"></p>`;
+function upd(){let t=0;const n=[];sel.forEach(i=>{t+=S[i].price||0;n.push(S[i].name)});$("#cn").textContent=n.length?n.length+" sèvis":"Pa gen sèvis chwazi";$("#tt").textContent=b.show_prices&&t?t+" G":"";$("#bb").disabled=!(n.length&&tm&&$("#nm").value.trim()&&$("#ph").value.trim()&&DD[di])}
+async function times(){const d=DD[di];if(!d){$("#tm").innerHTML="";return}const tk=(await sb.rpc("taken_slots",{b:b.id,d:iso(d)})).data||[],h=hr(d.getDay()),now=new Date(),o=[];for(let x=parseInt(h.start_time);x<parseInt(h.end_time);x++){const t=x+":00",off=tk.includes(t)||(iso(d)===iso(now)&&x<=now.getHours());o.push(`<button class="chip" ${off?"disabled":""} aria-pressed="${tm===t}" data-act="tm" data-t="${t}">${t}</button>`)}$("#tm").innerHTML=o.join("")||'<p class="mut">Pa gen lè disponib.</p>';upd()}
+INP={u:upd};
+ACT={
+sv:bt=>{const i=+bt.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);bt.setAttribute("aria-pressed",sel.has(i));upd()},
+dy:bt=>{di=+bt.dataset.i;tm=null;[...$("#dy").children].forEach(c=>c.setAttribute("aria-pressed",c===bt));times()},
+tm:bt=>{tm=bt.dataset.t;[...$("#tm").children].forEach(c=>c.setAttribute("aria-pressed",c===bt));upd()},
+bk:async bt=>{const nm=$("#nm").value.trim(),ph=$("#ph").value.trim(),d=DD[di],names=[...sel].map(i=>S[i].name).join(", ");bt.disabled=true;
+const r=await sb.from("appointments").insert({business_id:b.id,client_name:nm,client_phone:ph,services:names,day:iso(d),slot:tm});
+if(r.error){const dup=r.error.code==="23505";$("#bm").textContent=dup?"Lè sa a fenk pran. Chwazi yon lòt.":"Erè: "+r.error.message;if(dup){tm=null;times()}else bt.disabled=false;return}
+const day=d.toLocaleDateString("fr",{weekday:"long",day:"numeric",month:"long"}),msg=`Bonjou! Mwen vle konfime randevou mwen chez ${b.name}.\n${names}\nJou: ${day}\nLè: ${tm}\nNon: ${nm}\nWhatsApp: ${ph}`,wa=digits(b.whatsapp);
+$("#bk").innerHTML=`<h2>Randevou ou voye ✓</h2><p class="mut">${esc(names)}, ${esc(day)} a ${tm}.</p>${wa?`<a class="go" style="margin-top:12px" target="_blank" rel="noopener" data-act="wc" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">Voye mesaj la sou WhatsApp</a>`:""}<p class="note">Biznis la ap konfime ou.</p>`;times()},
+wc:()=>{sb.from("events").insert({business_id:b.id,kind:"whatsapp"}).then(()=>{})},
+qs:async()=>{const t=$("#qt").value.trim();if(!t)return;const r=await sb.from("messages").insert({business_id:b.id,client_name:$("#qn").value.trim(),client_phone:$("#qp").value.trim(),body:t});$("#qm").textContent=r.error?"Erè: "+r.error.message:"Kesyon an voye. Biznis la ap reponn ou.";if(!r.error)$("#qt").value=""}};
+times();
+}
+
+/* ---------- LOGIN ---------- */
+function login(next){
+A.innerHTML=`<h1>Randevou</h1><p class="mut" style="margin-bottom:18px">Antre pou jere biznis ou ak randevou kliyan yo.</p><button class="go" data-act="g">Kontinye ak Google</button><h2>Oswa ak imel</h2><input id="em" type="email" placeholder="imel ou" autocomplete="email"><button class="btn ok" style="width:100%;padding:12px" data-act="m">Voye yon lyen koneksyon</button><p class="note" id="lm"></p>`;
+ACT={g:async()=>{const r=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+next}});if(r.error)$("#lm").textContent="Erè: "+r.error.message},
+m:async()=>{const em=$("#em").value.trim();if(!em)return;const r=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+next}});$("#lm").textContent=r.error?"Erè: "+r.error.message:"Lyen an voye. Tcheke imel ou (ak spam)."}};
+}
+
+/* ---------- APP BIZNIS ---------- */
+async function app(){
+const ss=(await sb.auth.getSession()).data.session;if(!ss)return login("/app");
+const u=ss.user,B=(await sb.from("businesses").select("*").eq("owner_id",u.id).maybeSingle()).data;
+if(!B)return onboard(u);dash(B,u)}
+
+function onboard(u){
+const sel=new Set();
+A.innerHTML=`<h1>Kreye biznis ou</h1><p class="mut" style="margin-bottom:12px">Ranpli enfòmasyon yo epi chwazi kategori ou.</p><input id="bn" placeholder="Non biznis la"><div class="r2"><input id="f1" placeholder="Prenon ou"><input id="f2" placeholder="Non ou"></div><input id="wa" placeholder="WhatsApp biznis la (ex: 50937000000)" inputmode="tel"><input id="bb" placeholder="Bio: sa w fè an kèk mo"><h2>Kategori</h2><div class="chips wr">${Object.entries(CAT).map(([k,v])=>`<button class="chip" aria-pressed="false" data-act="c" data-k="${k}">${v.n}</button>`).join("")}</div><p class="note" id="er"></p><button class="go" style="margin-top:14px" data-act="s">Kreye biznis mwen</button>`;
+ACT={c:b=>{const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute("aria-pressed",sel.has(k))},
+s:async bt=>{const name=$("#bn").value.trim();if(!name||!sel.size){$("#er").textContent="Mete non biznis la epi chwazi omwen yon kategori.";return}
+bt.disabled=true;const base=slug(name);let row=null,err=null;
+for(let i=0;i<6&&!row;i++){const sl=i?base+"-"+Math.floor(100+Math.random()*900):base;const r=await sb.from("businesses").insert({owner_id:u.id,slug:sl,name,bio:$("#bb").value.trim(),whatsapp:digits($("#wa").value),categories:[...sel],show_prices:true}).select().single();if(r.error){err=r.error;if(!/slug/.test(r.error.message))break}else row=r.data}
+if(!row){if(err&&/owner_id/.test(err.message))return app();$("#er").textContent="Erè: "+(err&&err.message);bt.disabled=false;return}
+await sb.from("profiles").upsert({user_id:u.id,first_name:$("#f1").value.trim(),last_name:$("#f2").value.trim()});
+const sv=[];sel.forEach(k=>CAT[k].s.forEach(x=>sv.push({business_id:row.id,name:x[0],price:x[1],minutes:x[2],category:k})));
+await sb.from("services").insert(sv);
+await sb.from("hours").insert([0,1,2,3,4,5,6].map(d=>({business_id:row.id,weekday:d,is_open:d!==0})));
+app()}};
+}
+
+const active=B=>B.status==="paid"||(B.status==="free"&&new Date(B.trial_ends_at)>new Date());
+function dash(B,u){
+if(!active(B)){A.innerHTML=`<div class="pay"><h1>${B.status==="blocked"?"Kont ou bloke":"Mwa gratis ou a fini"}</h1><p class="mut" style="margin-bottom:14px">Pou kontinye resevwa randevou, peye abònman an (${PRICE} pa mwa) sou MonCash oswa NatCash. Apre w fin fè depo a, voye prèv la sou WhatsApp.</p><div class="num">MonCash<span>${MONCASH}</span></div><div class="num">NatCash<span>${NATCASH}</span></div></div><p class="note">Kliyan ou yo pa ka wè paj ou jiskaske abònman an peye.</p><button class="btn" style="margin-top:14px" data-act="o">Dekonekte</button>`;ACT={o:()=>sb.auth.signOut().then(()=>location.reload())};return}
+const link=location.origin+"/"+B.slug;let T="a",SV=[],GL=[],HR=[];
+const nav=()=>`<div class="chips wr" style="margin:6px 0 14px">${[["a","Akèy"],["p","Paj ou"],["m","Mesaj"],["f","Profil"]].map(([k,v])=>`<button class="chip" aria-pressed="${T===k}" data-act="t" data-t="${k}">${v}</button>`).join("")}</div>`;
+const base={t:b=>{T=b.dataset.t;show()}};
+async function show(){ACT={...base};CHG={};INP={};A.innerHTML=`<h1>${esc(B.name)}</h1>`+nav()+'<div id="tb"><p class="mut">Ap chaje…</p></div>';await({a:tA,p:tP,m:tM,f:tF})[T]()}
+const upd=(t,id,v)=>sb.from(t).update(v).eq("id",id).then(r=>toast(r.error?"Erè: "+r.error.message:"Sove ✓"));
+async function tA(){
+const [ev,ap]=await Promise.all([sb.from("events").select("kind").eq("business_id",B.id),sb.from("appointments").select("*").eq("business_id",B.id).neq("status","cancelled").gte("day",iso(new Date())).order("day").order("slot")]);
+const c=k=>(ev.data||[]).filter(x=>x.kind===k).length,L=ap.data||[],left=Math.max(0,Math.ceil((new Date(B.trial_ends_at)-new Date())/864e5));
+$("#tb").innerHTML=`${B.status==="free"?`<p class="note" style="margin:0 0 10px">Peryòd gratis: ${left} jou ki rete.</p>`:""}<div class="stats"><div><b>${c("visit")}</b><span>vizit</span></div><div><b>${c("qr")}</b><span>eskane QR</span></div><div><b>${c("whatsapp")}</b><span>klik WhatsApp</span></div><div><b>${L.length}</b><span>randevou</span></div></div>
+<h2>Lyen ou</h2><div class="qr"><div class="box" id="qr"></div><div><b style="word-break:break-all">${esc(link)}</b><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn ok" data-act="cp">Kopye</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Pran randevou ak "+B.name+": "+link)}">Pataje</a></div></div></div>
+<h2>Randevou k ap vini</h2>${L.map(a=>`<div class="apt"><span class="t">${esc(a.slot)}</span><div><b>${esc(a.client_name)}</b><small>${esc(a.services)}, ${esc(a.day)}</small></div>${a.status==="new"?`<button class="btn ok" data-act="cf" data-id="${a.id}">Konfime</button>`:'<span class="tag">Konfime</span>'}<a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${digits(a.client_phone)}?text=${encodeURIComponent("Bonjou "+a.client_name+", randevou ou a konfime: "+a.day+" a "+a.slot+".")}">💬</a><button class="btn red" data-act="cn" data-id="${a.id}">✕</button></div>`).join("")||'<p class="mut">Pa gen randevou ankò.</p>'}`;
+try{const q=qrcode(0,"M");q.addData(link+"?q=1");q.make();$("#qr").innerHTML=q.createSvgTag(4)}catch(e){}
+Object.assign(ACT,{cp:()=>navigator.clipboard.writeText(link).then(()=>toast("Kopye ✓")),cf:async b=>{await upd("appointments",b.dataset.id,{status:"confirmed"});tA()},cn:async b=>{await upd("appointments",b.dataset.id,{status:"cancelled"});tA()}})}
+async function tP(){
+const [s,g,h]=await Promise.all([sb.from("services").select("*").eq("business_id",B.id).order("created_at"),sb.from("gallery").select("*").eq("business_id",B.id).order("created_at"),sb.from("hours").select("*").eq("business_id",B.id)]);
+SV=s.data||[];GL=g.data||[];HR=h.data||[];
+const hr=d=>HR.find(x=>x.weekday===d)||{weekday:d,is_open:d!==0,start_time:"09:00",end_time:"17:00"};
+$("#tb").innerHTML=`<h2 style="margin-top:0">Galri foto</h2><p class="note" style="margin:0 0 8px">${GL.length} / 12 foto</p><label class="go" style="margin-bottom:8px">Ajoute yon foto<input type="file" accept="image/*" hidden data-chg="gu"></label>
+${GL.map(x=>`<div class="ed"><span class="ph"><img src="${esc(x.photo_url)}" alt=""></span><div><input data-chg="gc" data-id="${x.id}" placeholder="Deskripsyon" value="${esc(x.caption)}"><input data-chg="gp" data-id="${x.id}" placeholder="Pri (opsyonèl)" value="${esc(x.price)}" style="width:140px"></div><button class="btn red" data-act="gd" data-id="${x.id}">✕</button></div>`).join("")}
+<div class="hr"><label><input type="checkbox" data-chg="sp" ${B.show_prices?"checked":""}>Montre pri yo bay kliyan yo</label></div>
+<h2>Sèvis ou yo</h2>${SV.map(x=>`<div class="ed"><label class="ph" style="cursor:pointer">${x.photo_url?`<img src="${esc(x.photo_url)}" alt="">`:"📷"}<input type="file" accept="image/*" hidden data-chg="sf" data-id="${x.id}"></label><div><b>${esc(x.name)}</b></div><input class="sm" type="number" min="0" value="${x.price==null?"":x.price}" data-chg="sx" data-id="${x.id}" aria-label="Pri"><button class="btn red" data-act="sd" data-id="${x.id}">✕</button></div>`).join("")||'<p class="mut">Pa gen sèvis ankò.</p>'}
+<h2>Ajoute yon sèvis</h2><div class="r2"><input id="an" placeholder="Non sèvis la"><input id="ap" placeholder="Pri (G)" inputmode="numeric"></div><button class="go" data-act="sa">Ajoute sèvis la</button>
+<h2>Lè travay</h2>${[0,1,2,3,4,5,6].map(d=>{const x=hr(d);return`<div class="hr"><label><input type="checkbox" data-chg="ho" data-d="${d}" ${x.is_open?"checked":""}>${DN[d]}</label><input type="time" value="${String(x.start_time).slice(0,5)}" data-chg="hs" data-d="${d}"><input type="time" value="${String(x.end_time).slice(0,5)}" data-chg="he" data-d="${d}"></div>`}).join("")}`;
+const hrow=d=>({business_id:B.id,weekday:d,is_open:hr(d).is_open,start_time:hr(d).start_time,end_time:hr(d).end_time});
+const hsave=async(d,v)=>{const x={...hrow(d),...v},r=await sb.from("hours").upsert(x,{onConflict:"business_id,weekday"});toast(r.error?"Erè: "+r.error.message:"Sove ✓");const i=HR.findIndex(y=>y.weekday===d);i<0?HR.push(x):HR[i]=x};
+Object.assign(CHG,{
+gu:async t=>{if(!t.files[0])return;if(GL.length>=12){toast("Maksimòm 12 foto");return}try{const url=await up(t.files[0],u.id);await sb.from("gallery").insert({business_id:B.id,photo_url:url});tP()}catch(e){toast("Erè: "+e.message)}},
+gc:t=>upd("gallery",t.dataset.id,{caption:t.value}),gp:t=>upd("gallery",t.dataset.id,{price:t.value}),
+sp:t=>{B.show_prices=t.checked;upd("businesses",B.id,{show_prices:t.checked})},
+sx:t=>upd("services",t.dataset.id,{price:t.value===""?null:Math.max(0,parseInt(t.value)||0)}),
+sf:async t=>{if(!t.files[0])return;try{const url=await up(t.files[0],u.id);await upd("services",t.dataset.id,{photo_url:url});tP()}catch(e){toast("Erè: "+e.message)}},
+ho:t=>hsave(+t.dataset.d,{is_open:t.checked}),hs:t=>hsave(+t.dataset.d,{start_time:t.value||"09:00"}),he:t=>hsave(+t.dataset.d,{end_time:t.value||"17:00"})});
+Object.assign(ACT,{
+gd:async b=>{await sb.from("gallery").delete().eq("id",b.dataset.id);tP()},
+sd:async b=>{await sb.from("services").delete().eq("id",b.dataset.id);tP()},
+sa:async()=>{const n=$("#an").value.trim(),p=parseInt($("#ap").value);if(!n)return;await sb.from("services").insert({business_id:B.id,name:n,price:isNaN(p)?null:p,minutes:30,category:"custom"});tP()}})}
+async function tM(){
+const r=await sb.from("messages").select("*").eq("business_id",B.id).order("created_at",{ascending:false}).limit(50),L=r.data||[];
+$("#tb").innerHTML=`<h2 style="margin-top:0">Kesyon kliyan yo</h2>${L.map(m=>`<div class="ad"><b>${esc(m.client_name||"Kliyan")}</b> <span class="tag">${new Date(m.created_at).toLocaleDateString("fr")}</span><p class="mut">${esc(m.body)}</p><div class="b">${m.client_phone?`<a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${digits(m.client_phone)}">Reponn sou WhatsApp</a>`:""}<button class="btn red" data-act="md" data-id="${m.id}">Efase</button></div></div>`).join("")||'<p class="mut">Pa gen kesyon ankò.</p>'}`;
+Object.assign(ACT,{md:async b=>{await sb.from("messages").delete().eq("id",b.dataset.id);tM()}})}
+async function tF(){
+$("#tb").innerHTML=`<div style="display:flex;align-items:center;gap:14px;margin-bottom:6px"><div class="ph" style="width:72px;height:72px;border-radius:50%;font-size:30px">${B.avatar_url?`<img src="${esc(B.avatar_url)}" alt="">`:"✂️"}</div><label class="btn" style="cursor:pointer">Chanje foto<input type="file" accept="image/*" hidden data-chg="av"></label></div>
+<h2>Non biznis</h2><input id="pn" value="${esc(B.name)}"><h2>Bio</h2><input id="pb" value="${esc(B.bio)}" placeholder="Sa w fè an kèk mo"><h2>WhatsApp</h2><input id="pw" value="${esc(B.whatsapp)}" inputmode="tel" placeholder="ex: 50937000000"><button class="go" style="margin-top:12px" data-act="sv">Sove chanjman yo</button><button class="btn" style="margin-top:22px" data-act="o">Dekonekte</button>`;
+Object.assign(CHG,{av:async t=>{if(!t.files[0])return;try{const url=await up(t.files[0],u.id);B.avatar_url=url;await upd("businesses",B.id,{avatar_url:url});tF()}catch(e){toast("Erè: "+e.message)}}});
+Object.assign(ACT,{sv:async()=>{const v={name:$("#pn").value.trim()||B.name,bio:$("#pb").value.trim(),whatsapp:digits($("#pw").value)};Object.assign(B,v);await upd("businesses",B.id,v)},o:()=>sb.auth.signOut().then(()=>location.reload())})}
+show()}
+
+/* ---------- ADMIN ---------- */
+async function admin(){
+const ss=(await sb.auth.getSession()).data.session;if(!ss)return login("/admin");
+if(!(await sb.rpc("is_admin")).data){A.innerHTML='<h1>Pa gen aksè</h1><p class="mut">Kont sa a pa admin.</p><button class="btn" style="margin-top:14px" data-act="o">Dekonekte</button>';ACT={o:()=>sb.auth.signOut().then(()=>location.reload())};return}
+async function load(){const L=(await sb.rpc("admin_list")).data||[],now=new Date();
+const st=x=>x.status==="paid"?"Peye":x.status==="blocked"?"Bloke":new Date(x.trial_ends_at)>now?"Gratis, "+Math.ceil((new Date(x.trial_ends_at)-now)/864e5)+" jou":"Mwa gratis fini";
+const n=k=>L.filter(x=>st(x).startsWith(k)).length;
+A.innerHTML=`<h1>Admin Randevou</h1><p class="mut">Ou wè sèlman estati kont yo. Ou pa wè sèvis, randevou ni done kliyan yo.</p><div class="stats" style="margin-top:12px"><div><b>${L.length}</b><span>biznis</span></div><div><b>${n("Peye")}</b><span>peye</span></div><div><b>${n("Gratis")}</b><span>gratis</span></div><div><b>${n("Bloke")+n("Mwa")}</b><span>bloke/fini</span></div></div><h2>Biznis yo</h2>${L.map(x=>`<div class="ad"><b>${esc(x.name)}</b> <span class="tag">${st(x)}</span><small class="mut" style="display:block">${esc((x.categories||[]).join(", "))} · /${esc(x.slug)}</small><div class="b">${x.status!=="paid"?`<button class="btn ok" data-act="s" data-id="${x.id}" data-v="paid">Make peye</button>`:""}${x.status==="blocked"?`<button class="btn" data-act="s" data-id="${x.id}" data-v="free">Debloke</button>`:`<button class="btn red" data-act="s" data-id="${x.id}" data-v="blocked">Bloke</button>`}</div></div>`).join("")||'<p class="mut">Pa gen biznis ankò.</p>'}`}
+ACT={s:async b=>{const r=await sb.rpc("admin_set_status",{b:b.dataset.id,s:b.dataset.v});if(r.error)toast("Erè: "+r.error.message);load()}};
+load()}
+</script>
+</body>
+</html>
